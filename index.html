@@ -1,0 +1,150 @@
+<!doctype html><meta charset="UTF-8"><title>Assistente de e-mails</title>
+<style>
+*{box-sizing:border-box}body{background:#0d192b;color:#f5fafc;font:30px Arial;margin:0;padding:64px}small{color:#5ce4c4;font:bold 24px monospace}h1{font-size:76px;margin:28px 0 8px}p{color:#b1c4da;margin:12px 0 32px}button{background:#233952;color:white;font:bold 29px Arial;padding:18px 32px;border:0;border-radius:14px;cursor:pointer}button.on,#go{background:#63ecc7;color:#102434}#go{float:right}article{margin:18px 0;background:#172943;padding:26px;border-radius:18px}b{font-size:35px}strong{float:right;color:#63ecc7;font-size:38px}i{display:block;background:#63ecc7;height:8px;border-radius:6px;margin:19px 0}aside{color:#bccde1;font-size:27px}section{margin-top:40px}footer{position:absolute;bottom:58px;width:952px;border-top:2px solid #324965;padding-top:30px;font-size:35px;line-height:1.4}
+h1{font-size:67px}article{cursor:pointer}article:hover{outline:3px solid #63ecc7}strong{font-size:29px}aside{padding-top:10px}footer{font-size:31px}button{font-size:27px}body{min-height:1350px;position:relative}</style>
+<small>RAPHAEL &nbsp; / &nbsp; AUTOMAÇÃO &nbsp; 02 &nbsp; • &nbsp; DADOS FICTÍCIOS</small>
+<h1>Assistente de e-mails</h1><p>Qual mensagem precisa de atenção primeiro?</p>
+<button id=go>Classificar →</button><button onclick="location.reload()">Reiniciar</button>
+<section id=out></section><footer id=note></footer>
+<script>
+const nodes={
+  "name": "Assistente de e-mails",
+  "nodes": [
+    {
+      "id": "1ed4a34c-8db8-4cbd-a022-d51f142d6623",
+      "name": "Iniciar",
+      "position": [
+        0,
+        240
+      ],
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {}
+    },
+    {
+      "id": "ad90e256-b3c1-40ae-8b3b-d3799d1044ec",
+      "name": "Caixa de entrada",
+      "position": [
+        240,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return [\n {id:1,assunto:'Segunda via do boleto',texto:'Podem reenviar a fatura deste mês?'},\n {id:2,assunto:'Sistema fora do ar',texto:'O acesso parou. A equipe inteira está bloqueada.'},\n {id:3,assunto:'Proposta comercial',texto:'Quero uma cotação para dez licenças.'},\n {id:4,assunto:'Uma pergunta',texto:'Podem me ajudar?'}\n].map(json=>({json}));",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "c5d29cd1-8051-48a5-9b24-0aaadb8c86f8",
+      "name": "Classificar assunto",
+      "position": [
+        480,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "// Naive Bayes multinomial. Um documento de treino por classe.\nconst tokens=s=>s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').toLowerCase().match(/[a-z]{4,}/g)||[];\nconst treino={Suporte:'erro acesso sistema parou indisponível bloqueada falha suporte senha travando',Financeiro:'boleto fatura pagamento segunda cobrança vencimento recibo nota fiscal reembolso',Comercial:'proposta comercial cotação licenças orçamento preço demonstração plano vendas contrato'};\nconst docs=Object.entries(treino).map(([nome,s])=>[nome,tokens(s)]);\nconst vocab=new Set(docs.flatMap(d=>d[1]));\nreturn $input.all().map(({json:m})=>{\n const palavras=[...new Set(tokens(m.assunto+' '+m.texto).filter(t=>vocab.has(t)))];\n const scores=docs.map(([nome,d])=>({nome,score:palavras.reduce((a,t)=>a+Math.log((1+d.filter(x=>x===t).length)/(d.length+vocab.size)),0)})).sort((a,b)=>b.score-a.score);\n const setor=palavras.length&&scores[0].score-scores[1].score>0.1?scores[0].nome:'Revisão';\n return {json:{...m,setor,palavras}};\n});",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "b9ecc6e8-add9-4c5f-af38-ff83eb2b58a5",
+      "name": "Definir prioridade",
+      "position": [
+        720,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "return $input.all().map(({json:m})=>({json:{...m,urgente:/fora do ar|parou|indisponível|urgente/i.test(m.assunto+' '+m.texto)}})).sort((a,b)=>Number(b.json.urgente)-Number(a.json.urgente));",
+        "mode": "runOnceForAllItems"
+      }
+    },
+    {
+      "id": "0984134d-b2e3-482f-a40e-b0b859343978",
+      "name": "Preparar rascunhos",
+      "position": [
+        960,
+        240
+      ],
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "const respostas={Suporte:'Olá! Desde que horas o problema ocorre? Aparece alguma mensagem de erro?',Financeiro:'Olá! Pode confirmar o mês de referência da cobrança?',Comercial:'Olá! Quais recursos sua equipe precisa incluir na proposta?'};\nreturn $input.all().map(({json:m})=>({json:{...m,rascunho:respostas[m.setor]||null,status:'Aguardando revisão humana'}}));",
+        "mode": "runOnceForAllItems"
+      }
+    }
+  ],
+  "connections": {
+    "Iniciar": {
+      "main": [
+        [
+          {
+            "node": "Caixa de entrada",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Caixa de entrada": {
+      "main": [
+        [
+          {
+            "node": "Classificar assunto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Classificar assunto": {
+      "main": [
+        [
+          {
+            "node": "Definir prioridade",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Definir prioridade": {
+      "main": [
+        [
+          {
+            "node": "Preparar rascunhos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}.nodes
+let items=[]
+function run(n){
+ items=[]
+ for(const step of nodes.slice(1,n)){
+ const prev=items
+ items=new Function('$input',step.parameters.jsCode)({all:()=>prev})
+ }
+ out.replaceChildren()
+ for(const {json:m} of items){
+ const a=document.createElement('article')
+ a.innerHTML='<strong>'+(m.setor||'')+'</strong><b>'+(m.urgente?'! ':'')+m.assunto+'</b><aside>'+m.texto+'</aside>'
+ if(m.setor)a.onclick=()=>{for(const row of out.children)row.style.background='';a.style.background='#27516a';note.innerText=m.rascunho?'Rascunho de '+m.setor+' • Revisão pendente\n'+m.rascunho:'O modelo não reconheceu termos suficientes. A mensagem vai para revisão sem resposta automática.'}
+ out.append(a)
+ }
+ note.innerText=n===2?'Quatro mensagens chegaram à caixa de entrada. O fluxo analisa o assunto e o texto de cada uma.':'O alerta de indisponibilidade foi para o topo. Clique em uma mensagem para revisar a sugestão.'
+}
+go.onclick=()=>run(5)
+run(2)
+</script>
