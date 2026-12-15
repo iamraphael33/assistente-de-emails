@@ -1,5 +1,13 @@
 # Assistente de e-mails 2.0
 
+## Dashboard interativo 3.0
+
+[Baixar o painel para abrir no navegador](dashboard/index.html) · [Vídeo de 36 segundos](dashboard/Demo.mp4) · [Instalação e n8n](dashboard/README.md) · [Prompt para Google AI Studio](dashboard/AI-Studio.md)
+
+![Visão geral de Mailflow](dashboard/Painel.jpg)
+
+O painel inclui uma demonstração offline e uma conexão opcional de leitura. No GitHub, use **Download raw file** para salvar o HTML. Os exemplos e vídeos anteriores continuam disponíveis abaixo.
+
 [Workflow avançado](workflows/Email-2.json) · [Implantação](docs/Implantacao.md) · [Entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
 
 **Por onde começar?** Abra a demonstração abaixo para testar a triagem sem contas ou infraestrutura. Para experimentar o agente, importe o fluxo avançado e configure os serviços locais. As duas versões usam dados fictícios. Nenhuma envia mensagens.

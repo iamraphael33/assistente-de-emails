@@ -1,0 +1,56 @@
+{
+  "name": "Mailflow • Painel",
+  "nodes": [
+    {
+      "name": "Consultar",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "id": "38aa2060-c851-4b27-b5b1-d1d16e2a70a0",
+      "webhookId": "0c955d60-dc31-4340-9bcb-1d3748bb7209",
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "emails-painel",
+        "authentication": "headerAuth",
+        "responseMode": "lastNode",
+        "responseData": "allEntries",
+        "options": {}
+      }
+    },
+    {
+      "name": "Ler dados",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        280,
+        0
+      ],
+      "id": "e9d5b464-8fd7-4cc9-a7e4-b76256724ef1",
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT 'db-'||id id,assunto title,coalesce(resultado->>'setor','Pendente') AS \"group\", GREATEST(0,current_date-recebido::date) AS day,CASE WHEN resultado->>'prioridade'='alta' THEN 1 ELSE 0 END value,coalesce(resultado->>'rascunho','') detail,estado sub FROM fila ORDER BY recebido DESC LIMIT 500",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Consultar": {
+      "main": [
+        [
+          {
+            "node": "Ler dados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

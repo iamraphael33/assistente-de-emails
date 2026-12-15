@@ -1,0 +1,271 @@
+{
+  "kind": 1,
+  "name": "Mailflow",
+  "heading": "Central de e-mails",
+  "subtitle": "Revise as respostas e dê atenção às mensagens urgentes.",
+  "list": "Caixa de entrada",
+  "saved": "Revisados",
+  "action": "Salvar revisão",
+  "stats": [
+    "Mensagens",
+    "Prioridade alta",
+    "Revisados"
+  ],
+  "chart": "Mensagens recebidas",
+  "dist": "Por equipe",
+  "accent": "#ae4784",
+  "rows": [
+    {
+      "id": "demo0",
+      "day": 0,
+      "title": "Sistema fora do ar",
+      "group": "Suporte",
+      "sub": "Chamado #310",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo1",
+      "day": 0,
+      "title": "Segunda via do boleto",
+      "group": "Financeiro",
+      "sub": "Chamado #309",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo2",
+      "day": 1,
+      "title": "Proposta comercial",
+      "group": "Comercial",
+      "sub": "Chamado #308",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo3",
+      "day": 2,
+      "title": "Uma pergunta",
+      "group": "Revisão",
+      "sub": "Chamado #307",
+      "value": 0,
+      "detail": ""
+    },
+    {
+      "id": "demo4",
+      "day": 3,
+      "title": "Falha de acesso",
+      "group": "Suporte",
+      "sub": "Chamado #306",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo5",
+      "day": 4,
+      "title": "Fatura do mês",
+      "group": "Financeiro",
+      "sub": "Chamado #305",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo6",
+      "day": 4,
+      "title": "Cotação de licenças",
+      "group": "Comercial",
+      "sub": "Chamado #304",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo7",
+      "day": 5,
+      "title": "Pedido de contato",
+      "group": "Revisão",
+      "sub": "Chamado #303",
+      "value": 0,
+      "detail": ""
+    },
+    {
+      "id": "demo8",
+      "day": 6,
+      "title": "Sistema fora do ar",
+      "group": "Suporte",
+      "sub": "Chamado #302",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo9",
+      "day": 7,
+      "title": "Segunda via do boleto",
+      "group": "Financeiro",
+      "sub": "Chamado #301",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo10",
+      "day": 9,
+      "title": "Proposta comercial",
+      "group": "Comercial",
+      "sub": "Chamado #300",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo11",
+      "day": 10,
+      "title": "Uma pergunta",
+      "group": "Revisão",
+      "sub": "Chamado #299",
+      "value": 0,
+      "detail": ""
+    },
+    {
+      "id": "demo12",
+      "day": 11,
+      "title": "Falha de acesso",
+      "group": "Suporte",
+      "sub": "Chamado #298",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo13",
+      "day": 11,
+      "title": "Fatura do mês",
+      "group": "Financeiro",
+      "sub": "Chamado #297",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo14",
+      "day": 12,
+      "title": "Cotação de licenças",
+      "group": "Comercial",
+      "sub": "Chamado #296",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo15",
+      "day": 13,
+      "title": "Pedido de contato",
+      "group": "Revisão",
+      "sub": "Chamado #295",
+      "value": 0,
+      "detail": ""
+    },
+    {
+      "id": "demo16",
+      "day": 14,
+      "title": "Sistema fora do ar",
+      "group": "Suporte",
+      "sub": "Chamado #294",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo17",
+      "day": 16,
+      "title": "Segunda via do boleto",
+      "group": "Financeiro",
+      "sub": "Chamado #293",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo18",
+      "day": 18,
+      "title": "Proposta comercial",
+      "group": "Comercial",
+      "sub": "Chamado #292",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo19",
+      "day": 20,
+      "title": "Uma pergunta",
+      "group": "Revisão",
+      "sub": "Chamado #291",
+      "value": 0,
+      "detail": ""
+    },
+    {
+      "id": "demo20",
+      "day": 21,
+      "title": "Falha de acesso",
+      "group": "Suporte",
+      "sub": "Chamado #290",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo21",
+      "day": 21,
+      "title": "Fatura do mês",
+      "group": "Financeiro",
+      "sub": "Chamado #289",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo22",
+      "day": 22,
+      "title": "Cotação de licenças",
+      "group": "Comercial",
+      "sub": "Chamado #288",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo23",
+      "day": 23,
+      "title": "Pedido de contato",
+      "group": "Revisão",
+      "sub": "Chamado #287",
+      "value": 0,
+      "detail": ""
+    },
+    {
+      "id": "demo24",
+      "day": 24,
+      "title": "Sistema fora do ar",
+      "group": "Suporte",
+      "sub": "Chamado #286",
+      "value": 1,
+      "detail": "Olá! Desde que horas o problema ocorre?"
+    },
+    {
+      "id": "demo25",
+      "day": 25,
+      "title": "Segunda via do boleto",
+      "group": "Financeiro",
+      "sub": "Chamado #285",
+      "value": 0,
+      "detail": "Pode confirmar o mês da cobrança?"
+    },
+    {
+      "id": "demo26",
+      "day": 28,
+      "title": "Proposta comercial",
+      "group": "Comercial",
+      "sub": "Chamado #284",
+      "value": 0,
+      "detail": "Quais recursos sua equipe precisa?"
+    },
+    {
+      "id": "demo27",
+      "day": 29,
+      "title": "Uma pergunta",
+      "group": "Revisão",
+      "sub": "Chamado #283",
+      "value": 0,
+      "detail": ""
+    }
+  ]
+}
