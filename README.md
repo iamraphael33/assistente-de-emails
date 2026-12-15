@@ -1,3 +1,32 @@
+# Assistente de e-mails 2.0
+
+[Workflow avançado](workflows/Email-2.json) · [Implantação](docs/Implantacao.md) · [Entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
+
+**Por onde começar?** Abra a demonstração abaixo para testar a triagem sem contas ou infraestrutura. Para experimentar o agente, importe o fluxo avançado e configure os serviços locais. As duas versões usam dados fictícios. Nenhuma envia mensagens.
+
+## Versão avançada
+
+![Fluxo avançado importado no editor n8n com credenciais pendentes](docs/Fluxo.png)
+
+O n8n consulta uma fila PostgreSQL a cada cinco minutos. O agente local pode consultar regras de atendimento e mantém memória separada por mensagem. Uma etapa de validação desvia respostas inválidas para revisão sem rascunho. Todos os resultados aguardam uma pessoa.
+
+```mermaid
+flowchart TD
+ A[Gatilho manual ou periódico] --> B[Reservar uma mensagem no PostgreSQL]
+ B --> C[Agente n8n]
+ D[Modelo Ollama] --> C
+ E[Memória por mensagem] <--> C
+ F[Política de atendimento] --> C
+ C --> G{JSON válido?}
+ G -->|Sim| H[Salvar para revisão]
+ G -->|Não| I[Limpar rascunho e sinalizar]
+ I --> H
+```
+
+**Validação local** — Na raiz, execute `node teste.cjs` para a demo e `node tests/fluxo.cjs` para as conexões, regras e validação do fluxo avançado. Os testes executam código dos arquivos JSON locais. A execução integrada com PostgreSQL e Ollama ainda precisa ser validada. O vídeo abaixo mostra a demo original.
+
+## Demonstração original
+
 # Assistente de e-mails • Projeto 02
 
 Qual mensagem precisa de atenção primeiro? Este fluxo do n8n separa pedidos por área, destaca possíveis urgências e sugere respostas para revisão humana. Funciona localmente com quatro mensagens fictícias e sem credenciais.
