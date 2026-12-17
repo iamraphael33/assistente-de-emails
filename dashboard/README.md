@@ -14,7 +14,3 @@ Use Node.js 22 ou 24. Dentro de dashboard, execute `npm ci`, `npm run check`, `n
 4. A consulta carrega até 500 registros por vez. Para atualizar, volte à demo e conecte novamente. Nenhuma edição é enviada ao banco. Use apenas em computador local com dados de teste. Não exponha o servidor sem autenticação de usuários. Valide a consulta e as permissões na instalação real.
 
 Os rascunhos vêm da fila. A revisão do painel é local. Para registrar uma decisão no banco, execute `python scripts/revisar.py` na raiz. Nenhum e-mail é enviado.
-
-## Para a entrevista
-
-Mostre como o período altera as métricas, explique a diferença entre os exemplos e a leitura do banco e abra o código do servidor. A chave fica fora do navegador. Para implantação multiusuário ainda faltam controle de acesso, persistência por usuário e testes integrados.

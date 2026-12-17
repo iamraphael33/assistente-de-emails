@@ -61,7 +61,3 @@ python tests/amostra.py ../resultados.csv
 ```
 
 Os 100 exemplos repetem sete padrões com variações de unidade. Servem para regressão. Para medir generalização, monte outra amostra com textos independentes, compare modelos em bases separadas e reporte cobertura, acertos por área e latência. O tempo nos indicadores inclui a espera dentro do lote. O teste PGlite executa SQL e simula respostas, sem testar Docker, credenciais, concorrência real ou qualidade da IA.
-
-## 5. Roteiro de demonstração
-
-Mostre primeiro o exemplo de indisponibilidade e a política aplicada. Depois mostre a mensagem ambígua sem resposta. Edite uma sugestão no terminal, consulte a decisão e mostre a fila atualizada. Termine explicando por que uma nova tentativa não pode substituir uma revisão concluída. Grave apenas dados fictícios.

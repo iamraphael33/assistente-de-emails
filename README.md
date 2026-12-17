@@ -38,6 +38,6 @@ A numeração mostra a função de cada fluxo. Configure o **04 primeiro** para 
 
 Execute `node tests/mailflow.cjs` na raiz. O [guia](docs/installation.md) inclui testes SQL em PGlite e um gerador de 100 mensagens sintéticas. Os testes simulam a IA. A integração completa com Gmail, n8n e Ollama e a precisão em mensagens independentes ainda precisam de validação.
 
-[Decisões de arquitetura](docs/architecture.md) · [Perguntas de entrevista](docs/Entrevista.md) · [Próximas etapas](ROADMAP.md) · [Histórico](CHANGELOG.md)
+[Decisões de arquitetura](docs/architecture.md) · [Próximas etapas](ROADMAP.md) · [Histórico](CHANGELOG.md)
 
 Desenvolvido por [Raphael](https://github.com/iamraphael33).
