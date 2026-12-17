@@ -1,3 +1,5 @@
+> **Mailflow 3** · [Guia da nova triagem](../docs/Mailflow-3.md). A aprovação persistente usa o terminal e uma transação no banco. O texto abaixo descreve a versão anterior.
+
 # Implantação local do Assistente 2.0
 
 Esta versão consome uma fila de mensagens em PostgreSQL. Não há leitura automática do Gmail nem envio de e-mail. Use apenas mensagens fictícias. A primeira inicialização baixa imagens e modelos e requer Docker Compose e espaço para o modelo.

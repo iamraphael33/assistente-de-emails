@@ -1,4 +1,33 @@
-# Assistente de e-mails 2.0
+# Assistente de e-mails • Mailflow 3
+
+[Guia de instalação e testes](docs/Mailflow-3.md) · [Triagem](workflows/Email-3.json) · [Entrada Gmail](workflows/Entrada-3.json) · [Revisão local](revisar.py) · [Roadmap](ROADMAP.md)
+
+A IA sugere o setor e a prioridade. O PostgreSQL fornece o rascunho aprovado para cada área. Uma pessoa decide o que fazer com ele. O projeto termina na decisão registrada, sem envio de e-mail.
+
+```mermaid
+flowchart TD
+ G[Gmail de laboratório] --> F[(Fila PostgreSQL)]
+ D[Dados fictícios] --> F
+ F --> L[Reservar até cinco mensagens]
+ L --> Q[Classificação local com Qwen]
+ Q --> V{Resposta válida?}
+ V -->|Sim| P[Aplicar política do setor]
+ V -->|Não| M[Revisão sem rascunho]
+ P --> R[Revisar no terminal]
+ M --> R
+ R --> A[(Decisão e indicadores)]
+ Q -->|Falha de serviço| T{Terceira tentativa?}
+ T -->|Sim| E[Fila de erros]
+ T -->|Não| F
+```
+
+**Comece com dados fictícios.** Execute `node tests/mailflow.cjs` e siga o guia para testar as migrações, as aprovações e os 100 casos sintéticos. Os testes locais usam respostas simuladas e PostgreSQL embarcado. A integração completa com n8n, Ollama e Gmail aguarda validação. Os fluxos são importados desativados.
+
+## Histórico e demonstrações
+
+Os vídeos e capturas abaixo documentam as versões anteriores. O dashboard 3.0 mantém sua edição local. A revisão persistente da nova triagem ocorre no terminal.
+
+## Assistente de e-mails 2.0
 
 ## Dashboard interativo 3.0
 

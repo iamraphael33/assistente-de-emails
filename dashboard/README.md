@@ -1,3 +1,5 @@
+> **Mailflow 3** · [Guia da nova triagem](../docs/Mailflow-3.md). A aprovação persistente usa o terminal e uma transação no banco. O texto abaixo descreve a versão anterior.
+
 # Mailflow • Dashboard 3.0
 
 Abra index.html diretamente no navegador. Os 28 exemplos são fictícios e independentes da demo anterior. Use um filtro de período, clique na linha e escolha **Salvar revisão**. A opção de exportação gera JSON dos itens visíveis. As alterações ficam no armazenamento local se disponível. Para limpar o histórico, apague os dados do site no navegador.

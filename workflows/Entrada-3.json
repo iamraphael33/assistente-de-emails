@@ -1,0 +1,109 @@
+{
+  "name": "Mailflow • Entrada Gmail",
+  "nodes": [
+    {
+      "name": "Gmail de laboratório",
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "simple": false,
+        "filters": {
+          "q": "in:inbox label:mailflow -from:me"
+        },
+        "options": {
+          "downloadAttachments": false
+        }
+      },
+      "id": "f3e49f76-34d7-4998-84e3-f08ceb5b9bf3",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Normalizar",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "return (()=>{\n const m=$json\n if(!m.id || !/^[a-z0-9_-]+$/i.test(m.id))throw Error('Mensagem sem ID válido')\n const texto=String(m.text||'').trim()\n return {json:{id:'gmail:lab:'+m.id,assunto:String(m.subject||'').slice(0,500),texto:texto.length>12000?'':texto,conversa:String(m.threadId||'')}}\n})()"
+      },
+      "id": "9cf5b2e3-5167-47bc-b6c3-f4a343606059",
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "name": "Inserir uma vez",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO fila(id,assunto,texto,conversa)\nSELECT j->>'id',j->>'assunto',j->>'texto',j->>'conversa' FROM (SELECT $1::jsonb j) s\nON CONFLICT(id) DO NOTHING RETURNING id",
+        "options": {
+          "queryReplacement": "={{ [JSON.stringify($json)] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "id": "ef6c3c40-b899-486d-b798-d91fc1fcdc7a",
+      "position": [
+        560,
+        0
+      ]
+    },
+    {
+      "name": "Operação",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Entrada Gmail\nUse uma conta de teste e o marcador mailflow. Configure uma origem única por conta. Sem anexos ou envio.",
+        "width": 600,
+        "height": 160,
+        "color": 5
+      },
+      "id": "a3fd3952-d5d7-4b9d-802d-a5622ae97a2f",
+      "position": [
+        0,
+        -230
+      ]
+    }
+  ],
+  "connections": {
+    "Gmail de laboratório": {
+      "main": [
+        [
+          {
+            "node": "Normalizar",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar": {
+      "main": [
+        [
+          {
+            "node": "Inserir uma vez",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  }
+}

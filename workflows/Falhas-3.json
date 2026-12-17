@@ -1,0 +1,69 @@
+{
+  "name": "Mailflow • Falhas",
+  "nodes": [
+    {
+      "name": "Erro de execução",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "id": "481e23f4-43fd-4667-bb42-1529ea9bfc91",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Registrar incidente",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO falhas_mailflow(execucao,fluxo,etapa) VALUES($1,$2,$3) ON CONFLICT DO NOTHING",
+        "options": {
+          "queryReplacement": "={{ [String($json.execution?.id || $execution.id),$json.workflow.name,$json.execution?.lastNodeExecuted || 'gatilho'] }}",
+          "queryBatching": "independently"
+        }
+      },
+      "id": "631f148e-e789-4ccd-9ae7-cd2864fb7459",
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "name": "Operação",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Falhas\nSelecione como Error Workflow nos demais fluxos. Registra metadados sem corpo de e-mail.",
+        "width": 600,
+        "height": 160,
+        "color": 5
+      },
+      "id": "30bcc4b9-23bb-4113-a65e-5f306bf209fc",
+      "position": [
+        0,
+        -230
+      ]
+    }
+  ],
+  "connections": {
+    "Erro de execução": {
+      "main": [
+        [
+          {
+            "node": "Registrar incidente",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  }
+}

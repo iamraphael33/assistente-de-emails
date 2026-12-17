@@ -1,0 +1,75 @@
+{
+  "name": "Mailflow • Recuperação",
+  "nodes": [
+    {
+      "name": "A cada cinco minutos",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 5
+            }
+          ]
+        }
+      },
+      "id": "d27f0004-48ac-421f-be63-60d40c77458e",
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Separar falhas definitivas",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE fila SET estado='erro',reserva=NULL,fim=now() WHERE estado='pendente' AND tentativas>=3 AND (reserva IS NULL OR reserva<=now()) RETURNING id",
+        "options": {}
+      },
+      "id": "dba39d8f-cbbc-44ec-9203-e5e1b4b8ffa3",
+      "position": [
+        280,
+        0
+      ]
+    },
+    {
+      "name": "Operação",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "parameters": {
+        "content": "## Recuperação\nInvestigue itens em erro antes de recolocar na fila.",
+        "width": 600,
+        "height": 160,
+        "color": 5
+      },
+      "id": "e06b4a59-4ab9-4ab9-af15-9924c82fbb6d",
+      "position": [
+        0,
+        -230
+      ]
+    }
+  ],
+  "connections": {
+    "A cada cinco minutos": {
+      "main": [
+        [
+          {
+            "node": "Separar falhas definitivas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataErrorExecution": "none",
+    "saveDataSuccessExecution": "none"
+  }
+}
