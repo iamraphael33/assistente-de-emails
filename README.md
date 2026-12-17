@@ -1,97 +1,43 @@
-# Assistente de e-mails • Mailflow 3
+# Mailflow AI • Triagem de e-mails com revisão humana
 
-[Guia de instalação e testes](docs/Mailflow-3.md) · [Triagem](workflows/Email-3.json) · [Entrada Gmail](workflows/Entrada-3.json) · [Revisão local](revisar.py) · [Roadmap](ROADMAP.md)
+**n8n · PostgreSQL · Ollama · Qwen 2.5 · React · Python**
 
-A IA sugere o setor e a prioridade. O PostgreSQL fornece o rascunho aprovado para cada área. Uma pessoa decide o que fazer com ele. O projeto termina na decisão registrada, sem envio de e-mail.
+Quando o sistema fica fora do ar, o pedido de suporte precisa chegar à frente de uma cotação. O Mailflow classifica mensagens, destaca casos urgentes e busca um rascunho nas políticas da equipe. Uma pessoa pode aprovar, editar ou rejeitar a sugestão. O sistema não envia e-mails.
 
-```mermaid
-flowchart TD
- G[Gmail de laboratório] --> F[(Fila PostgreSQL)]
- D[Dados fictícios] --> F
- F --> L[Reservar até cinco mensagens]
- L --> Q[Classificação local com Qwen]
- Q --> V{Resposta válida?}
- V -->|Sim| P[Aplicar política do setor]
- V -->|Não| M[Revisão sem rascunho]
- P --> R[Revisar no terminal]
- M --> R
- R --> A[(Decisão e indicadores)]
- Q -->|Falha de serviço| T{Terceira tentativa?}
- T -->|Sim| E[Fila de erros]
- T -->|Não| F
-```
+[Ver o vídeo do painel](dashboard/Demo.mp4) · [Experimentar a demonstração](dashboard/index.html) · [Instalar](docs/installation.md) · [Resolver problemas](docs/troubleshooting.md)
 
-**Comece com dados fictícios.** Execute `node tests/mailflow.cjs` e siga o guia para testar as migrações, as aprovações e os 100 casos sintéticos. Os testes locais usam respostas simuladas e PostgreSQL embarcado. A integração completa com n8n, Ollama e Gmail aguarda validação. Os fluxos são importados desativados.
+![Painel Mailflow com dados fictícios](dashboard/Painel.jpg)
 
-## Histórico e demonstrações
+Para explorar sem credenciais, baixe o HTML pelo botão **Download raw file** e abra no navegador. O [painel](dashboard/README.md) usa 28 exemplos fictícios e salva revisões localmente. Para registrar decisões no PostgreSQL, use `python scripts/revisar.py` após a instalação.
 
-Os vídeos e capturas abaixo documentam as versões anteriores. O dashboard 3.0 mantém sua edição local. A revisão persistente da nova triagem ocorre no terminal.
-
-## Assistente de e-mails 2.0
-
-## Dashboard interativo 3.0
-
-[Baixar o painel para abrir no navegador](dashboard/index.html) · [Vídeo de 36 segundos](dashboard/Demo.mp4) · [Instalação e n8n](dashboard/README.md) · [Prompt para Google AI Studio](dashboard/AI-Studio.md)
-
-![Visão geral de Mailflow](dashboard/Painel.jpg)
-
-O painel inclui uma demonstração offline e uma conexão opcional de leitura. No GitHub, use **Download raw file** para salvar o HTML. Os exemplos e vídeos anteriores continuam disponíveis abaixo.
-
-[Workflow avançado](workflows/Email-2.json) · [Implantação](docs/Implantacao.md) · [Entrevista](docs/Entrevista.md) · [Roadmap](ROADMAP.md)
-
-**Por onde começar?** Abra a demonstração abaixo para testar a triagem sem contas ou infraestrutura. Para experimentar o agente, importe o fluxo avançado e configure os serviços locais. As duas versões usam dados fictícios. Nenhuma envia mensagens.
-
-## Versão avançada
-
-![Fluxo avançado importado no editor n8n com credenciais pendentes](docs/Fluxo.png)
-
-O n8n consulta uma fila PostgreSQL a cada cinco minutos. O agente local pode consultar regras de atendimento e mantém memória separada por mensagem. Uma etapa de validação desvia respostas inválidas para revisão sem rascunho. Todos os resultados aguardam uma pessoa.
+## Quatro workflows, uma fila
 
 ```mermaid
 flowchart TD
- A[Gatilho manual ou periódico] --> B[Reservar uma mensagem no PostgreSQL]
- B --> C[Agente n8n]
- D[Modelo Ollama] --> C
- E[Memória por mensagem] <--> C
- F[Política de atendimento] --> C
- C --> G{JSON válido?}
- G -->|Sim| H[Salvar para revisão]
- G -->|Não| I[Limpar rascunho e sinalizar]
- I --> H
+ A[01 • Entrada Gmail] -->|ID único| B[(Fila PostgreSQL)]
+ B --> C[02 • Triagem com Ollama]
+ C -->|Resultado ou abstenção| D[Revisão no terminal]
+ D --> E[(Decisões e indicadores)]
+ C -->|Falha temporária| B
+ B -->|Terceira reserva expirada| F[03 • Recuperação]
+ F --> G[Estado de erro]
+ H[Erros de execução dos fluxos] --> I[04 • Registro de falhas]
+ I --> J[(Incidentes)]
 ```
 
-**Validação local** — Na raiz, execute `node teste.cjs` para a demo e `node tests/fluxo.cjs` para as conexões, regras e validação do fluxo avançado. Os testes executam código dos arquivos JSON locais. A execução integrada com PostgreSQL e Ollama ainda precisa ser validada. O vídeo abaixo mostra a demo original.
+| Fluxo | Responsabilidade |
+|---|---|
+| [01 · Entrada](workflows/01-email-ingestion.json) | Recebe mensagens marcadas no Gmail de laboratório e descarta duplicatas. |
+| [02 · Triagem](workflows/02-ai-processing.json) | Reserva até cinco itens, valida a classificação e aplica a política da área. |
+| [03 · Recuperação](workflows/03-recovery.json) | Separa mensagens que esgotaram as tentativas após uma interrupção. |
+| [04 · Falhas](workflows/04-error-handler.json) | Registra a execução, o fluxo e a etapa que falhou. |
 
-## Demonstração original
+A numeração mostra a função de cada fluxo. Configure o **04 primeiro** para associá-lo aos demais. A entrada Gmail é opcional para a demonstração com o banco local.
 
-# Assistente de e-mails • Projeto 02
+## Como verificar
 
-Qual mensagem precisa de atenção primeiro? Este fluxo do n8n separa pedidos por área, destaca possíveis urgências e sugere respostas para revisão humana. Funciona localmente com quatro mensagens fictícias e sem credenciais.
+Execute `node tests/mailflow.cjs` na raiz. O [guia](docs/installation.md) inclui testes SQL em PGlite e um gerador de 100 mensagens sintéticas. Os testes simulam a IA. A integração completa com Gmail, n8n e Ollama e a precisão em mensagens independentes ainda precisam de validação.
 
-[Vídeo de 36 segundos](Email.mp4) · [Importar no n8n](Email.json) · [Arquitetura](Arquitetura.png)
+[Decisões de arquitetura](docs/architecture.md) · [Perguntas de entrevista](docs/Entrevista.md) · [Próximas etapas](ROADMAP.md) · [Histórico](CHANGELOG.md)
 
-![Execução no n8n](Workflow.png)
-
-## Experimente
-
-1. Abra index.html em um navegador, clique em **Classificar** e selecione cada mensagem. A página executa uma cópia local dos scripts. O vídeo mostra essa interface.
-2. No n8n, importe Email.json e execute o fluxo manualmente. Confira a saída do nó **Preparar rascunhos**.
-3. Para testar outro cenário, edite os objetos em **Caixa de entrada**. Use mensagens fictícias com id, assunto e texto.
-4. Para verificar o exemplo original com Node.js, execute `node teste.cjs` na pasta do projeto. O teste executa JavaScript do JSON local. Use apenas arquivos confiáveis.
-
-| Assunto | Destino | Prioridade | Rascunho |
-|---|---|---|---|
-| Sistema fora do ar | Suporte | Alta | Sim |
-| Segunda via do boleto | Financeiro | Normal | Sim |
-| Proposta comercial | Comercial | Normal | Sim |
-| Uma pergunta | Revisão | Normal | Não |
-
-## Como funciona
-
-O classificador Naive Bayes multinomial usa um pequeno vocabulário de treino por área, probabilidades iniciais iguais e suavização de Laplace. Considera cada palavra reconhecida uma vez. Quando faltam termos conhecidos ou a diferença entre as duas maiores pontuações logarítmicas é de até 0,1, o fluxo encaminha o caso para revisão.
-
-Uma regra independente procura expressões de urgência. Os rascunhos vêm de modelos fixos por área. Nenhum nó acessa uma caixa de correio ou envia mensagens.
-
-## Limites
-
-Este é um protótipo educacional. Quatro exemplos verificam o comportamento esperado e não medem a precisão do modelo. Frases como “não é urgente” podem disparar alertas. Antes de conectar uma caixa real, avalie o classificador com uma amostra independente e defina regras de privacidade e revisão.
+Desenvolvido por [Raphael](https://github.com/iamraphael33).

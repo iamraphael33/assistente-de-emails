@@ -1,17 +1,19 @@
-> **Mailflow 3** · [Guia da nova triagem](../docs/Mailflow-3.md). A aprovação persistente usa o terminal e uma transação no banco. O texto abaixo descreve a versão anterior.
+# Demonstração técnica
 
-# Como apresentar o projeto
+Comece com um incidente geral e uma mensagem ambígua. Mostre como a primeira ganha prioridade e como o operador trata um rascunho vazio. Abra os indicadores e explique o que fica registrado após uma decisão.
 
-**Em 30 segundos** — O assistente organiza uma fila de atendimento e sugere respostas para uma pessoa revisar. Na demonstração, quatro mensagens fictícias geram três rascunhos e uma abstenção. A versão avançada usa um agente com consulta a regras locais e registra a saída em um banco.
+## Por que quatro workflows?
 
-**Demonstração** — Abra index.html, classifique a fila e selecione “Uma pergunta”. Mostre a ausência de rascunho e contraste com a falha de sistema. Explique por que uma revisão evita promessas incorretas. A demonstração usa Naive Bayes e modelos de texto fixos.
+Gmail, agendamento e Error Trigger iniciam trabalhos diferentes. A recuperação precisa continuar mesmo quando a triagem é interrompida. O custo dessa separação é configurar quatro fluxos e manter o contrato da fila.
 
-## Perguntas técnicas
+## Como evitar duplicidade?
 
-**Por que usar um agente?** Ele pode consultar uma regra e adaptar a redação. Um modelo estatístico simples é mais barato para categorias estáveis. Eu compararia os dois pelo tempo de revisão e pela taxa de correções. O prompt pede consulta à ferramenta, mas a chamada depende do modelo.
+O ID único protege a entrada. A reserva reduz concorrência e a validação da tentativa impede gravação tardia. Uma chamada ao modelo pode se repetir após expiração.
 
-**Como evitar concorrência?** Uma instrução SQL seleciona e reserva a linha com SKIP LOCKED. A gravação exige o mesmo número de tentativa. Uma execução lenta pode repetir trabalho após expirar a reserva, mas não deve substituir o resultado de uma tentativa mais recente.
+## Por que usar políticas SQL?
 
-**Como isolar a memória?** Cada ID de mensagem tem sua própria sessão para novas tentativas. Não há memória compartilhada de clientes. A ferramenta apenas lê um dicionário de regras. O agente não controla a conexão SQL.
+A equipe controla a redação por setor. A classificação ainda pode estar errada, por isso a revisão é obrigatória.
 
-**Quais são os limites?** Validar JSON detecta problemas de formato, não garante uma resposta correta. Testaria linguagem ambígua, instruções maliciosas no corpo e indisponibilidade do modelo. Mediria erros de prioridade e abstenções por categoria em dados rotulados.
+## Como medir qualidade?
+
+Compare setor e prioridade com rótulos humanos independentes. Meça a cobertura, os incidentes críticos perdidos e a proporção de edições. Os 100 casos sintéticos exercitam sete padrões e não comprovam precisão em produção.
