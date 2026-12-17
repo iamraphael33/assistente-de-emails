@@ -1,8 +1,8 @@
 const assert=require('node:assert/strict')
 const fs=require('node:fs')
 const nodes={}
-for(const f of ['Entrada','Email','Recuperacao','Falhas']){
- const w=require('../workflows/'+f+'-3.json')
+for(const f of ["01-email-ingestion","02-ai-processing","03-recovery","04-error-handler"]){
+ const w=require('../workflows/'+f+'.json')
  for(const n of w.nodes)nodes[n.name]=n.parameters
  for(const c of Object.values(w.connections))assert(w.nodes.some(n=>n.name===c.main[0][0].node))
 }
