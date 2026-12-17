@@ -1,3 +1,5 @@
+> **Mailflow 3** · [Guia da nova triagem](../docs/Mailflow-3.md). A aprovação persistente usa o terminal e uma transação no banco. O texto abaixo descreve a versão anterior.
+
 # Como apresentar o projeto
 
 **Em 30 segundos** — O assistente organiza uma fila de atendimento e sugere respostas para uma pessoa revisar. Na demonstração, quatro mensagens fictícias geram três rascunhos e uma abstenção. A versão avançada usa um agente com consulta a regras locais e registra a saída em um banco.
